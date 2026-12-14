@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>三鷹の戦士・エアホッケー斬撃バトル</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;900&family=Shippori+Mincho:wght@800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #090d16;
+            font-family: 'Noto Sans JP', sans-serif;
+            touch-action: none;
+        }
+        .font-mincho {
+            font-family: 'Shippori Mincho', serif;
+        }
+        #game-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #131c31 0%, #06090f 100%);
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-width: 600px;
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.25);
+        }
+        .btn-katana {
+            background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%);
+            border: 2px solid #fca5a5;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.5), inset 0 1px 0 rgba(255,255,255,0.4);
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+        .btn-katana:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.5);
+        }
+        .neon-text-cyan {
+            text-shadow: 0 0 8px rgba(34, 211, 238, 0.8), 0 0 16px rgba(34, 211, 238, 0.5);
+        }
+        .neon-text-red {
+            text-shadow: 0 0 8px rgba(248, 113, 113, 0.8), 0 0 16px rgba(248, 113, 113, 0.5);
+        }
+        .neon-text-gold {
+            text-shadow: 0 0 10px rgba(250, 204, 21, 0.9), 0 0 20px rgba(234, 179, 8, 0.6);
+        }
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(34, 211, 238, 0.8); }
+            50% { border-color: rgba(244, 63, 94, 0.8); }
+        }
+        .animate-border {
+            animation: pulse-border 2s infinite;
+        }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <!-- メインゲームキャンバス -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- サウンドミュートボタン -->
+    <button id="muteBtn" class="fixed top-3 right-3 z-40 bg-slate-800/80 hover:bg-slate-700 text-white p-2.5 rounded-full border border-slate-600 shadow-lg backdrop-blur-sm transition" title="音声オン/オフ">
+        <svg id="iconSoundOn" class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+        </svg>
+        <svg id="iconSoundOff" class="w-5 h-5 text-rose-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12
